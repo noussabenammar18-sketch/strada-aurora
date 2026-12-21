@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>STRADA · Passo Aurora</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ======================= HUD ======================= -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="pill" id="hud-mode">قيادة حرة</div>
+      <div class="pill time" id="hud-time">00:00.00</div>
+      <div class="pill" id="hud-sub">—</div>
+    </div>
+
+    <div id="progress-wrap">
+      <div id="progress"><div id="progress-fill"></div></div>
+      <div id="progress-label"></div>
+    </div>
+
+    <canvas id="gauge" width="230" height="230"></canvas>
+    <canvas id="minimap" width="150" height="230"></canvas>
+
+    <div id="hud-hint">
+      <span><b>R</b> استعادة</span>
+      <span><b>C</b> الكاميرا</span>
+      <span><b>V</b> مثبت السرعة</span>
+      <span><b>Esc</b> القائمة</span>
+    </div>
+
+    <div id="toast"></div>
+    <div id="damage" class="hidden"><span>الأضرار</span><div><i id="damage-bar"></i></div></div>
+  </div>
+
+  <!-- ======================= TOUCH ======================= -->
+  <div id="touch" class="hidden">
+    <div class="t-side t-left">
+      <button data-k="left" aria-label="يسار">◀</button>
+      <button data-k="right" aria-label="يمين">▶</button>
+    </div>
+    <div class="t-side t-right">
+      <button data-k="down" class="small" aria-label="فرامل">فرامل</button>
+      <button data-k="up" class="gas" aria-label="بنزين">بنزين</button>
+    </div>
+  </div>
+
+  <!-- ======================= MENU / PAUSE / RESULT ======================= -->
+  <div id="overlay" class="show">
+    <div id="menu-card">
+      <div class="brand">
+        <div class="brand-top">PASSO AURORA · ITALIA</div>
+        <h1>STRADA</h1>
+        <div class="brand-sub">طريق جبلي بطول 8 كم · من البحيرة إلى فنار الساحل</div>
+      </div>
+
+      <div id="result" class="hidden"></div>
+
+      <div id="menu-body">
+        <div class="field">
+          <div class="label">نمط اللعب</div>
+          <div class="chips" id="mode-list"></div>
+        </div>
+
+        <div class="cols">
+          <div class="panel">
+            <div class="label">السيارة</div>
+            <div class="cars" id="car-list"></div>
+            <div class="label">اللون</div>
+            <div class="paints" id="paint-list"></div>
+          </div>
+          <div class="panel">
+            <div class="label">الطقس</div>
+            <div class="chips" id="weather-list"></div>
+            <div class="label">نقطة الانطلاق</div>
+            <div class="chips wrap" id="section-list"></div>
+            <div class="stats" id="car-stats"></div>
+          </div>
+        </div>
+      </div>
+
+      <button id="start-btn">ابدأ القيادة</button>
+
+      <div class="keys">
+        <span><b>W</b> / <b>↑</b> تسارع</span>
+        <span><b>S</b> / <b>↓</b> فرامل ورجوع</span>
+        <span><b>A</b> <b>D</b> / <b>← →</b> توجيه</span>
+        <span><b>Space</b> فرامل اليد</span>
+        <span><b>R</b> استعادة</span>
+        <span><b>C</b> الكاميرا</span>
+        <span><b>V</b> مثبت السرعة</span>
+        <span><b>Esc</b> القائمة</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
